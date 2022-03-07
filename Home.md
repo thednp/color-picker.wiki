@@ -1,4 +1,4 @@
-Welcome to the ColorPicker wiki!
+Welcome to the **ColorPicker** wiki!
 
 Sections:
 * [NPM Installation Guide](https://github.com/thednp/color-picker/wiki/NPM)

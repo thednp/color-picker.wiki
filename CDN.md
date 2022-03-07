@@ -1,0 +1,23 @@
+You can use **ColorPicker** right away thanks to [jsDelivr](https://www.jsdelivr.com/package/npm/@thednp/color-picker):
+
+Add the style to your site/app `<head>`:
+
+```html
+<link src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.min.css">
+```
+Add the one of the scripts to your site/app `<head>` or end of `<body>`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker.min.js"></script>
+```
+
+You may also want to use the ESM module?
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker-esm.min.js"></script>
+```
+
+How about the `ColorPickerElement` custom element?
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker-element-esm.min.js"></script>
+```

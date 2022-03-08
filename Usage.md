@@ -1,4 +1,4 @@
-# Browser Usage
+## Browser Usage
 Download the [latest package](https://github.com/thednp/color-picker/archive/master.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
 
 Link the required CSS in your document `<head>` tag
@@ -23,6 +23,11 @@ To use the DATA-API, you need to provide the `data-function="color-picker"` attr
 <div class="color-picker">
   <input class="color-preview" data-function="color-picker" data-format="rgb">
 </div>
+```
+Then initialize all `<input>` that match this selector:
+```js
+const { init, selector } = ColorPicker;
+[...document.querySelectorAll(selector)].forEach(init);
 ```
 
 Alternatively you can use the custom Element, in this case the `data-function="color-picker"` attribute is no longer needed:

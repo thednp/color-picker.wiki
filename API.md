@@ -39,7 +39,7 @@ Checks if the current input value is a dark colour, useful when you want to dete
 ### Color.get.luminance
 **Description**
 
-Returns the [perceived luminance](see http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef) of a color, in the 0-1 range.
+Returns the [perceived luminance](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef) of a color, in the 0-1 range.
 
 **Returns** - `number`
 

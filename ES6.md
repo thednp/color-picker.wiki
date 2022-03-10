@@ -17,3 +17,5 @@ const myHSLColor = new Color(myColor.toHsl());
 // export to HSL string
 myHSLColor.toHslString();
 ```
+
+You can find a more in-depth guide in the [API section](https://github.com/thednp/color-picker/wiki/API).

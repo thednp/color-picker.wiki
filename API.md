@@ -1,5 +1,5 @@
 ## ColorPicker
-Creates a new **ColorPicker**.
+Creates a new **ColorPicker** instance. While the constructor comes with many properties, event listeners or other tools, on this page we're documenting only the public methods.
 
 ### ColorPicker.constructor
 **Description**

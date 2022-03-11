@@ -1,3 +1,182 @@
+## ColorPicker
+Creates a new **ColorPicker**.
+
+## ColorPicker.constructor
+**Description**
+
+Returns a new `ColorPicker` instance.
+
+**Parameters**
+* *target*: `HTMLInputElement` | `string`
+
+**Returns** - a new `ColorPicker` instance.
+
+## ColorPicker.showPicker
+**Description**
+
+Shows the `ColorPicker` dropdown.
+
+**Returns** - `void`.
+
+
+## ColorPicker.togglePicker
+**Description**
+
+Toggles the visibility of the `ColorPicker` presets menu.
+
+**Returns** - `void`.
+
+
+## ColorPicker.set.value
+**Description**
+
+Sets a new colour value.
+
+**Parameters**
+* *value*: `string`
+
+**Returns** - `void`.
+
+
+## ColorPicker.get.value
+**Description**
+
+Returns the current colour value.
+
+**Returns** - `string`.
+
+
+## ColorPicker.get.format
+**Description**
+
+Returns the colour format.
+
+**Returns** - `string`.
+
+
+## ColorPicker.get.format
+**Description**
+
+Returns the colour format.
+
+**Returns** - `string`.
+
+
+## ColorPicker.get.includeNonColor
+**Description**
+
+Check if the color presets include any non-color, most specifically `transparent`, `currentColor`, `inherit`, `initial`.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.get.isCE
+**Description**
+
+Check if the parent of the target is a `ColorPickerElement` instance.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.get.hex
+**Description**
+
+Returns hexadecimal value of the current color.
+
+**Returns** - `string`.
+
+
+## ColorPicker.get.hsv
+**Description**
+
+Returns the current colour in `{h,s,v,a}` object format.
+
+**Returns** - `object`.
+
+
+## ColorPicker.get.hsl
+**Description**
+
+Returns the current colour in `{h,s,l,a}` object format.
+
+**Returns** - `object`.
+
+
+## ColorPicker.get.rgb
+**Description**
+
+Returns the current colour in `{r,g,b,a}` object format.
+
+**Returns** - `object`.
+
+
+## ColorPicker.get.brightness
+**Description**
+
+Returns the current colour brightness in the [0-255] range.
+
+**Returns** - `number`.
+
+
+## ColorPicker.get.luminance
+**Description**
+
+Returns the current colour luminance in the [0-1] range.
+
+**Returns** - `number`.
+
+
+## ColorPicker.get.isDark
+**Description**
+
+Checks if the current colour requires a light text color.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.get.isValid
+**Description**
+
+Checks if the current input value is a valid colour.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.show
+**Description**
+
+Shows the `ColorPicker` dropdown.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.hide
+**Description**
+
+Hides any `ColorPicker` dropdown.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.hide
+**Description**
+
+Hides any visible `ColorPicker` dropdown, either the colour picker itself or the presets menu.
+
+**Parameters**
+* *focusPrevented*: `boolean` | `undefined` - when false or unset, the target input will be focused.
+
+**Returns** - `boolean`.
+
+
+## ColorPicker.dispose
+**Description**
+
+Removes **ColorPicker** from target `<input>`.
+
+**Returns** - `void`.
+
+
 ## Color
 
 The **Color** class returns a new `Color` instance and is a fork of the excellent [TinyColor](https://github.com/bgrins/TinyColor) optimized for **ColorPicker**. It inherits the powerful TinyColor permissive regular expressions as well as a small new utility to convert web safe colors to hexadecimal format.
@@ -55,7 +234,7 @@ Returns the perceived brightness of a color, in the 0-255 range.
 
 Returns the RGBA colour as a `{r, g, b, a}` object, representing the red, green, blue and alpha components.
 
-**Returns** - object
+**Returns** - `object`
 
 ### Color.toRgbString
 **Description**

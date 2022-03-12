@@ -34,7 +34,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 <label for="picker2">Culoare Secundară</label>
   <div class="color-picker">
     <input type="text" data-function="color-picker" class="color-preview button-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
-      data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
+      data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","valueLabel":"Valoarea actuală", "toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
       data-color-labels="alb, negru, gri, roșu, portocaliu, maro, auriu, măsliniu, galben, lămâi, verde, albastru verzui, aqua, albastru, violet, magenta, roz"
       placeholder="Aplică culoare în format RGB">
 </div>

@@ -28,9 +28,9 @@ Alternatively you can use the `ColorPickerElement` custom element:
 </color-picker>
 ```
 
-For the generated HTML markup you can set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
+For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
 ```html
-<label for="picker2">Coloare Secundară</label>
+<label for="picker2">Culoare Secundară</label>
   <div class="color-picker">
     <input type="text" data-function="color-picker" class="color-preview button-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
       data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
@@ -38,6 +38,7 @@ For the generated HTML markup you can set all [component labels](https://github.
       placeholder="Aplică culoare în format RGB">
 </div>
 ```
+The `data-component-labels` attribute sets all the labels of the HTML markup elements and the `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes.
 
 When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
 

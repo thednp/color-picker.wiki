@@ -8,6 +8,34 @@ Creates a new **ColorPicker** instance. While the constructor comes with many pr
 
 **Returns** - a new `ColorPicker` instance.
 
+**Example**
+To use the DATA-API, you need to provide the `data-function="color-picker"` attribute to your target, like so:
+```html
+<label for="myPicker">Color Label</label>
+<div class="color-picker">
+  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069" data-function="color-picker" data-format="rgb">
+</div>
+```
+
+Alternatively you can use the `ColorPickerElement` custom element:
+```html
+<label for="myPicker">Color Label</label>
+<color-picker>
+  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069" data-format="rgb">
+</color-picker>
+
+
+```js
+import ColorPicker from '@thednp/color-picker';
+
+// initialize a specific `<input>`
+let myPicker = new ColorPicker('#myPicker');
+
+// initialize all targets with the DATA API
+const { init, selector } = ColorPicker;
+[...document.querySelectorAll(selector)].forEach(init);
+```
+
 
 ### Getters & Setters
 

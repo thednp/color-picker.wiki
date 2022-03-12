@@ -9,6 +9,7 @@ Creates a new **ColorPicker** instance. While the constructor comes with many pr
 **Returns** - a new `ColorPicker` instance.
 
 **Example**
+
 To use the DATA-API, you need to provide the `data-function="color-picker"` attribute to your target, like so:
 ```html
 <label for="myPicker">Color Label</label>
@@ -23,7 +24,9 @@ Alternatively you can use the `ColorPickerElement` custom element:
 <color-picker>
   <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069" data-format="rgb">
 </color-picker>
+```
 
+When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
 
 ```js
 import ColorPicker from '@thednp/color-picker';

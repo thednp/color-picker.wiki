@@ -1,33 +1,17 @@
 ## ColorPicker
-Creates a new **ColorPicker** instance. While the constructor comes with many properties, event listeners or other tools, on this page we're documenting only the public methods.
-
-### ColorPicker.constructor
 **Description**
 
-Returns a new `ColorPicker` instance.
+Creates a new **ColorPicker** instance. While the constructor comes with many properties, event listeners or other tools, on this page we're documenting only the public methods.
 
 **Parameters**
 * *target*: `HTMLInputElement` | `string`
 
 **Returns** - a new `ColorPicker` instance.
 
-### ColorPicker.showPicker
-**Description**
 
-Shows the `ColorPicker` dropdown.
+### Getters & Setters
 
-**Returns** - `void`.
-
-
-### ColorPicker.togglePicker
-**Description**
-
-Toggles the visibility of the `ColorPicker` presets menu.
-
-**Returns** - `void`.
-
-
-### ColorPicker.set.value
+#### ColorPicker.set.value
 **Description**
 
 Sets a new colour value.
@@ -38,7 +22,7 @@ Sets a new colour value.
 **Returns** - `void`.
 
 
-### ColorPicker.get.value
+#### ColorPicker.get.value
 **Description**
 
 Returns the current colour value.
@@ -46,7 +30,7 @@ Returns the current colour value.
 **Returns** - `string`.
 
 
-### ColorPicker.get.format
+#### ColorPicker.get.format
 **Description**
 
 Returns the colour format.
@@ -54,7 +38,7 @@ Returns the colour format.
 **Returns** - `string`.
 
 
-### ColorPicker.get.format
+#### ColorPicker.get.format
 **Description**
 
 Returns the colour format.
@@ -62,7 +46,7 @@ Returns the colour format.
 **Returns** - `string`.
 
 
-### ColorPicker.get.includeNonColor
+#### ColorPicker.get.includeNonColor
 **Description**
 
 Check if the color presets include any non-color, most specifically `transparent`, `currentColor`, `inherit`, `initial`.
@@ -70,7 +54,7 @@ Check if the color presets include any non-color, most specifically `transparent
 **Returns** - `boolean`.
 
 
-### ColorPicker.get.isCE
+#### ColorPicker.get.isCE
 **Description**
 
 Check if the parent of the target is a `ColorPickerElement` instance.
@@ -78,7 +62,7 @@ Check if the parent of the target is a `ColorPickerElement` instance.
 **Returns** - `boolean`.
 
 
-### ColorPicker.get.hex
+#### ColorPicker.get.hex
 **Description**
 
 Returns hexadecimal value of the current color.
@@ -86,7 +70,7 @@ Returns hexadecimal value of the current color.
 **Returns** - `string`.
 
 
-### ColorPicker.get.hsv
+#### ColorPicker.get.hsv
 **Description**
 
 Returns the current colour in `{h,s,v,a}` object format.
@@ -94,7 +78,7 @@ Returns the current colour in `{h,s,v,a}` object format.
 **Returns** - `object`.
 
 
-### ColorPicker.get.hsl
+#### ColorPicker.get.hsl
 **Description**
 
 Returns the current colour in `{h,s,l,a}` object format.
@@ -102,7 +86,7 @@ Returns the current colour in `{h,s,l,a}` object format.
 **Returns** - `object`.
 
 
-### ColorPicker.get.rgb
+#### ColorPicker.get.rgb
 **Description**
 
 Returns the current colour in `{r,g,b,a}` object format.
@@ -110,7 +94,7 @@ Returns the current colour in `{r,g,b,a}` object format.
 **Returns** - `object`.
 
 
-### ColorPicker.get.brightness
+#### ColorPicker.get.brightness
 **Description**
 
 Returns the current colour brightness in the [0-255] range.
@@ -118,7 +102,7 @@ Returns the current colour brightness in the [0-255] range.
 **Returns** - `number`.
 
 
-### ColorPicker.get.luminance
+#### ColorPicker.get.luminance
 **Description**
 
 Returns the current colour luminance in the [0-1] range.
@@ -126,7 +110,7 @@ Returns the current colour luminance in the [0-1] range.
 **Returns** - `number`.
 
 
-### ColorPicker.get.isDark
+#### ColorPicker.get.isDark
 **Description**
 
 Checks if the current colour requires a light text color.
@@ -134,7 +118,7 @@ Checks if the current colour requires a light text color.
 **Returns** - `boolean`.
 
 
-### ColorPicker.get.isValid
+#### ColorPicker.get.isValid
 **Description**
 
 Checks if the current input value is a valid colour.
@@ -142,7 +126,25 @@ Checks if the current input value is a valid colour.
 **Returns** - `boolean`.
 
 
-### ColorPicker.show
+### Private Methods
+
+#### ColorPicker.showPicker
+**Description**
+
+Shows the `ColorPicker` dropdown.
+
+**Returns** - `void`.
+
+
+#### ColorPicker.togglePicker
+**Description**
+
+Toggles the visibility of the `ColorPicker` presets menu.
+
+**Returns** - `void`.
+
+
+#### ColorPicker.show
 **Description**
 
 Shows the `ColorPicker` dropdown.
@@ -150,7 +152,7 @@ Shows the `ColorPicker` dropdown.
 **Returns** - `boolean`.
 
 
-### ColorPicker.hide
+#### ColorPicker.hide
 **Description**
 
 Hides any `ColorPicker` dropdown.
@@ -158,7 +160,7 @@ Hides any `ColorPicker` dropdown.
 **Returns** - `boolean`.
 
 
-### ColorPicker.hide
+#### ColorPicker.hide
 **Description**
 
 Hides any visible `ColorPicker` dropdown, either the colour picker itself or the presets menu.
@@ -169,7 +171,7 @@ Hides any visible `ColorPicker` dropdown, either the colour picker itself or the
 **Returns** - `boolean`.
 
 
-### ColorPicker.dispose
+#### ColorPicker.dispose
 **Description**
 
 Removes **ColorPicker** from target `<input>`.

@@ -3,7 +3,8 @@
 
 Creates a new **ColorPicker** instance. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting only the public methods.
 
-On initialization, the constructor will create the appropriate markup via the `document.createElement` for the 
+On initialization, the constructor will create the appropriate markup via the `document.createElement` for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets.
+
 
 **Parameters**
 * *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string.

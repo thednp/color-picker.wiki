@@ -38,7 +38,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
       placeholder="Aplică culoare în format RGB">
 </div>
 ```
-The `data-component-labels` attribute sets all the labels of the HTML markup elements and the `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes.
+The `data-component-labels` attribute sets all the labels of the HTML markup elements and the `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the number, order and meaning.
 
 When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
 

@@ -1,16 +1,18 @@
 ## ColorPicker
 **Description**
 
-Creates a new **ColorPicker** instance. While the constructor comes with many properties, event listeners or other tools, on this page we're documenting only the public methods.
+Creates a new **ColorPicker** instance. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting only the public methods.
+
+On initialization, the constructor will create the appropriate markup via the `document.createElement` for the 
 
 **Parameters**
-* *target*: `HTMLInputElement` | `string`
+* *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string.
 
 **Returns** - a new `ColorPicker` instance.
 
-**Example**
+**Basic Example**
 
-To use the DATA-API, you need to provide the `data-function="color-picker"` attribute to your target, like so:
+To use the DATA-API, you can provide the `data-function="color-picker"` attribute to your target, like so:
 ```html
 <label for="myPicker">Color Label</label>
 <div class="color-picker">
@@ -26,6 +28,17 @@ Alternatively you can use the `ColorPickerElement` custom element:
 </color-picker>
 ```
 
+For the generated HTML markup you can set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
+```html
+<label for="picker2">Coloare Secundară</label>
+  <div class="color-picker">
+    <input type="text" data-function="color-picker" class="color-preview button-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
+      data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
+      data-color-labels="alb, negru, gri, roșu, portocaliu, maro, auriu, măsliniu, galben, lămâi, verde, albastru verzui, aqua, albastru, violet, magenta, roz"
+      placeholder="Aplică culoare în format RGB">
+</div>
+```
+
 When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
 
 ```js
@@ -38,6 +51,8 @@ let myPicker = new ColorPicker('#myPicker');
 const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
 ```
+
+**Note**: the markup is important, class names 
 
 
 ### Getters & Setters

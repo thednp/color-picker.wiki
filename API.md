@@ -28,7 +28,7 @@ Alternatively you can use the `ColorPickerElement` custom element:
 </color-picker>
 ```
 
-For the generated HTML markup you can set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
+For the generated HTML markup you can set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
 ```html
 <label for="picker2">Coloare Secundară</label>
   <div class="color-picker">

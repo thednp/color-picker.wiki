@@ -6,6 +6,10 @@ Add the style to your site/app `<head>`:
 ```html
 <link src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.min.css">
 ```
+Right To Left Languages?
+```html
+<link src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.rtl.min.css">
+```
 
 ## Script
 Add the one of the scripts to your site/app `<head>` or end of `<body>`:

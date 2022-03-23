@@ -1,17 +1,19 @@
 ## ColorPicker
-**Description**
+
+### Description
 
 Creates a new **ColorPicker** instance. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting only the public methods.
 
 On initialization, the constructor will create the appropriate markup via the `document.createElement` for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets.
 
 
-**Parameters**
+### Parameters
 * *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string.
 
-**Returns** - a new `ColorPicker` instance.
+### Returns
+* a new `ColorPicker` instance.
 
-**Basic Example**
+### Markup
 
 To use the DATA-API, you can provide the `data-function="color-picker"` attribute to your target, like so:
 ```html
@@ -21,15 +23,15 @@ To use the DATA-API, you can provide the `data-function="color-picker"` attribut
 </div>
 ```
 
-Alternatively you can use the `ColorPickerElement` custom element:
+Alternatively you can use the `ColorPickerElement` custom element, a case in which all DATA API options are to be set for the `<color-picker>` custom element:
 ```html
 <label for="myPicker">Color Label</label>
-<color-picker>
-  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069" data-format="rgb">
+<color-picker data-format="rgb">
+  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069">
 </color-picker>
 ```
 
-For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add ro-RO (Romanian):
+For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
 ```html
 <label for="picker2">Culoare Secundară</label>
   <div class="color-picker">
@@ -41,7 +43,11 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 ```
 The `data-component-labels` attribute sets all the labels of the HTML markup elements and the `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the number, order and meaning.
 
+**Note**: the markup is important, you must keep class names 
+
+### JavaScript
 When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
+
 
 ```js
 import ColorPicker from '@thednp/color-picker';
@@ -53,8 +59,6 @@ let myPicker = new ColorPicker('#myPicker');
 const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
 ```
-
-**Note**: the markup is important, class names 
 
 
 ### Getters & Setters

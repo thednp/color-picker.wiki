@@ -35,9 +35,9 @@ const { init, selector } = ColorPicker;
 ## The CustomElement
 Alternatively you can use the custom Element, in this case the `data-function="color-picker"` attribute is no longer needed:
 ```html
-<color-picker format="rgb">
+<color-picker data-format="rgb">
   <input class="color-preview">
 </color-picker>
 ```
 
-Check the [the demo](http://thednp.github.io/color-picker/) for markup examples.
+Check the [the demo](http://thednp.github.io/color-picker/) for markup examples or the .

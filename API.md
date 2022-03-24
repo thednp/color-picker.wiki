@@ -9,8 +9,12 @@ On initialization, the constructor will create the appropriate [markup](#Markup)
 * *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string;
 * *config*: `Object` | `undefined` - the instance options are all optional.
 
-### Returns
-* a new `ColorPicker` instance.
+Instance Options:
+* *componentLabels*: allows you to customize or translate all internal component labels for multi-language applications,
+* *colorLabels*: allows you to customize or translate colour appearance labels,
+* *format*: sets the instance colour format, the default value is 'rgb',
+* *colorPresets*: allows you to set a number of colours, separated by comma or a [ColorPalette](#ColorPalette) to be used as presets, the default value is *false*,
+* *colorKeywords*: allows you to set a number of explicit defaults (EG: `transparent`, `initial`, etc) and servers a [very specific function](#get-hasNonColor), the default value is *false*,
 
 ### Markup
 
@@ -27,7 +31,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
    data-color-labels="white, black, ....">
 </div>
 ```
-* The `data-function="color-picker"` attribute is the default selector used by the [init](#ColorPicker.init) callback;
+* The `data-function="color-picker"` attribute is the default selector used by the [init](#init) callback;
 * The `data-component-labels` attribute sets all the labels of the HTML markup elements.
 * The `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the amount (17), order and meaning.
 * The `autocomplete="off"` and `spellcheck="false"` attributes could prove useful for both aesthetics and functionality. 
@@ -50,7 +54,7 @@ const { init, selector } = ColorPicker;
 ### Static Methods
 The perfect time to talk about the static methods, they're all related to initialization.
 
-#### ColorPicker.init
+#### init
 The initialization callback that makes use of the internally defined `[data-function="color-picker"]` selector and enable initialization for multiple `<input>` targets at once.
 
 Example:
@@ -59,7 +63,7 @@ const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
 ```
 
-#### ColorPicker.getInstance
+#### getInstance
 Returns the `ColorPicker` instance for a given target.
 
 ```js
@@ -77,7 +81,7 @@ if (mySpecificInstance.isDark) {
 
 ### Getters & Setters
 
-#### ColorPicker.set.value
+#### set value
 Sets a new `instance.value` and is mostly internally used to reference the string value of the target `<input>`.
 
 ```js
@@ -87,7 +91,7 @@ myInstance.value = 'red';
 ```
 
 
-#### ColorPicker.get.value
+#### get value
 Returns the `instance.value` representing the CSS valid string format of the current colour.
 
 ```js
@@ -100,7 +104,7 @@ if (myInstance.value === '#ff0000') {
 
 
 
-#### ColorPicker.get.hasNonColor
+#### get hasNonColor
 
 Check if the colour presets include any non-color value, specifically `transparent`, `currentColor`, `inherit`, `initial` or `revert`. This is important and useful for cases where your target input must always use CSS valid string colour format values that need to be compatible with SCSS/LESS/postCSS mixins, compilers will simply not be able to do `darken(revert)`.
 
@@ -114,7 +118,7 @@ if (myInstance.value === '#ff0000') {
 ```
 
 
-#### ColorPicker.get.isCE
+#### get isCE
 Check if the parent of the target is a `ColorPickerElement` instance. When initializing a new instance, **ColorPicker** needs to know where DATA API configuration comes from.
 
 ```js
@@ -126,7 +130,7 @@ if (myInstance.isCE) {
 ```
 
 
-#### ColorPicker.get.hex
+#### get hex
 Returns hexadecimal value of the current colour.
 
 ```js
@@ -136,7 +140,7 @@ const { hex } = myInstance;
 ```
 
 
-#### ColorPicker.get.hsv
+#### get hsv
 Returns the current colour in `{h,s,v,a}` object format.
 
 ```js
@@ -146,7 +150,7 @@ const { hsv } = myInstance;
 ```
 
 
-#### ColorPicker.get.hsl
+#### get hsl
 Returns the current colour in `{h,s,l,a}` object format.
 
 ```js
@@ -156,7 +160,7 @@ const { hsl } = myInstance;
 ```
 
 
-#### ColorPicker.get.rgb
+#### get rgb
 Returns the current colour in `{r,g,b,a}` object format.
 
 
@@ -167,7 +171,7 @@ const { rgb } = myInstance;
 ```
 
 
-#### ColorPicker.get.brightness
+#### get brightness
 Returns the current colour brightness in the [0-255] range.
 
 
@@ -178,7 +182,7 @@ const { brightness } = myInstance;
 ```
 
 
-#### ColorPicker.get.luminance
+#### get luminance
 Returns the current colour luminance in the [0-1] range.
 
 
@@ -189,7 +193,7 @@ const { luminance } = myInstance;
 ```
 
 
-#### ColorPicker.get.isDark
+#### get isDark
 Checks if the current colour requires a light text color by checking if the `brightness` level is less then 120 and transparency more than 33%.
 
 
@@ -200,7 +204,7 @@ const { isDark } = myInstance;
 ```
 
 
-#### ColorPicker.get.isValid
+#### get isValid
 Checks if the target input current value is a valid colour.
 
 ```js

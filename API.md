@@ -14,13 +14,7 @@ On initialization, the constructor will create the appropriate [markup](#Markup)
 
 ### Markup
 
-To use the DATA-API, you can provide the `data-function="color-picker"` attribute to your target, like so:
-```html
-<label for="myPicker">Color Label</label>
-<div class="color-picker">
-  <input id="myPicker" name="myPicker" class="color-preview btn-appearance" value="#069" data-function="color-picker" data-format="rgb">
-</div>
-```
+**ColorPicker** comes with a wide range of DATA API attributes, to configure everything to your need.
 
 For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
 ```html
@@ -33,6 +27,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
    data-color-labels="white, black, ....">
 </div>
 ```
+* The `data-function="color-picker"` attribute is the default selector used by the [init](#ColorPicker.init) callback;
 * The `data-component-labels` attribute sets all the labels of the HTML markup elements.
 * The `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the amount (17), order and meaning.
 * The `autocomplete="off"` and `spellcheck="false"` attributes could prove useful for both aesthetics and functionality. 
@@ -67,7 +62,6 @@ const { init, selector } = ColorPicker;
 #### ColorPicker.getInstance
 Returns the `ColorPicker` instance for a given target.
 
-Example:
 ```js
 const mySpecificInstance = ColorPicker.getInstance(mySpecificTarget);
 
@@ -86,7 +80,6 @@ if (mySpecificInstance.isDark) {
 #### ColorPicker.set.value
 Sets a new `instance.value` and is mostly internally used to reference the string value of the target `<input>`.
 
-Example:
 ```js
 const myInstance = new ColorPicker('selector');
 
@@ -97,7 +90,6 @@ myInstance.value = 'red';
 #### ColorPicker.get.value
 Returns the `instance.value` representing the CSS valid string format of the current colour.
 
-Example:
 ```js
 const myInstance = new ColorPicker('selector');
 

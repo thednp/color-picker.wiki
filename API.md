@@ -9,12 +9,14 @@ On initialization, the constructor will create the appropriate [markup](#Markup)
 * *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string;
 * *config*: `Object` | `undefined` - the instance options are all optional.
 
-Instance Options:
+
+### Options:
 * *componentLabels*: allows you to customize or translate all internal component labels for multi-language applications,
 * *colorLabels*: allows you to customize or translate colour appearance labels,
 * *format*: sets the instance colour format, the default value is 'rgb',
 * *colorPresets*: allows you to set a number of colours, separated by comma or a [ColorPalette](#ColorPalette) to be used as presets, the default value is *false*,
-* *colorKeywords*: allows you to set a number of explicit defaults (EG: `transparent`, `initial`, etc) and servers a [very specific function](#get-hasNonColor), the default value is *false*,
+* *colorKeywords*: allows you to set a number of explicit defaults (EG: `transparent`, `initial`, etc) and servers a [very specific function](#get-hasNonColor), the default value is *false*.
+
 
 ### Markup
 

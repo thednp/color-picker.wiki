@@ -105,14 +105,6 @@ Returns the colour format.
 **Returns** - `string`.
 
 
-#### ColorPicker.get.format
-**Description**
-
-Returns the colour format.
-
-**Returns** - `string`.
-
-
 #### ColorPicker.get.includeNonColor
 **Description**
 

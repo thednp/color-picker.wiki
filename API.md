@@ -411,3 +411,14 @@ myPicker.setAttribute('data-color-names', 'SET_THE_COLOR_NAMES_TRANSLATED_IN_YOU
 // connectedCallback() is now triggered
 document.getElementById('SOME_CONTEXT').append(myPicker);
 ```
+
+
+## ColorPalette
+A light utility class that returns an ideal object needed to create custom colour palettes.
+
+### Parameters
+* *hue*: `number` in [0-360] range - the starting hue from which all colour palettes are computed; the default value is `0` (zero), however, while this parameter is first, it's an optional value;
+* *hueSteps*: `number` in [5-24] range works best - the amount of colour palettes to generate;
+* *lightSteps*: `number` in [5-12] range works best - the amount of colour tints each palette has.
+
+White the last two parameters have no maximum limit, for performance and layout consistency reasons, it would be best to use values in the recommended range.

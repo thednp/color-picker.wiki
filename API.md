@@ -414,7 +414,7 @@ document.getElementById('SOME_CONTEXT').append(myPicker);
 
 
 ## ColorPalette
-A light utility class that returns an ideal object needed to create custom colour palettes.
+A light utility class that returns an ideal object needed to create custom colour palettes, but most importantly the colours themselves properly computed and sorted, just to fill a perfect grid.
 
 ### Parameters
 * *hue*: `number` in [0-360] range - the starting hue from which all colour palettes are computed; the default value is `0` (zero), however, while this parameter is first, it's an optional value;
@@ -423,7 +423,8 @@ A light utility class that returns an ideal object needed to create custom colou
 
 White the last two parameters have no maximum limit, for performance and layout consistency reasons, it would be best to use values in the recommended range.
 
-### Returns - `object` with the following structure:
+### Returns
+* an `object` with the following structure:
 
 ```js
 {

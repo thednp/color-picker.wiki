@@ -422,3 +422,21 @@ A light utility class that returns an ideal object needed to create custom colou
 * *lightSteps*: `number` in [5-12] range works best - the amount of colour tints each palette has.
 
 White the last two parameters have no maximum limit, for performance and layout consistency reasons, it would be best to use values in the recommended range.
+
+### Returns - `object` with the following structure:
+
+```js
+{
+ hue: Number,
+ hueSteps: Number,
+ lightSteps: Number,
+ colors: String[]
+}
+```
+
+### Example
+```js
+const my24x12Palette = new ColorPalette(0, 24, 12);
+
+// => { hue: 0, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
+```

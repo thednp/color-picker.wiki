@@ -435,9 +435,18 @@ White the last two parameters have no maximum limit, for performance and layout 
 }
 ```
 
-### Example
+### Examples
+You can either provide all parameters:
 ```js
-const my24x12Palette = new ColorPalette(0, 24, 12);
+const my24x12Palette = new ColorPalette(270, 24, 12);
+
+// => { hue: 270, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
+```
+
+Or only provide the amount of `hueSteps` and `lightSteps`:
+
+```js
+const my24x12Palette = new ColorPalette(24, 12);
 
 // => { hue: 0, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
 ```

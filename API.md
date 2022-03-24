@@ -26,7 +26,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 ```html
 <label for="picker">Some label relevant to your context</label>
 <div class="color-picker">
-  <input type="text" value="rgb(0,160,10)" class="color-preview btn-appearance" name="picker" id="picker" autocomplete="off" spellcheck="false"
+  <input type="text" value="rgb(0,160,10)" class="color-preview btn-appearance" name="picker" id="picker"
    data-function="color-picker"  
    data-format="rgb"
    data-component-labels='{"pickerLabel": "Custom Colour Picker", ...}'
@@ -35,6 +35,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 ```
 * The `data-component-labels` attribute sets all the labels of the HTML markup elements.
 * The `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the amount (17), order and meaning.
+* For both aesthetics and functionality, you should also consider using `autocomplete="off"` and `spellcheck="false"`
 
 **Note**: the markup is important, you must keep all class names for layout consistency.
 

@@ -52,114 +52,170 @@ const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
 ```
 
+### Static Methods
+The perfect time to talk about the static methods, they're all related to initialization.
+
+#### ColorPicker.init
+The initialization callback that makes use of the internally defined `[data-function="color-picker"]` selector and enable initialization for multiple `<input>` targets at once.
+
+Example:
+```js
+const { init, selector } = ColorPicker;
+[...document.querySelectorAll(selector)].forEach(init);
+```
+
+#### ColorPicker.getInstance
+Returns the `ColorPicker` instance for a given target.
+
+Example:
+```js
+const mySpecificInstance = ColorPicker.getInstance(mySpecificTarget);
+
+// do some dew with private methods
+mySpecificInstance.showPicker();
+
+// or check some specific property
+if (mySpecificInstance.isDark) {
+  // do something about that
+}
+```
+
 
 ### Getters & Setters
 
 #### ColorPicker.set.value
-**Description**
+Sets a new `instance.value` and is mostly internally used to reference the string value of the target `<input>`.
 
-Sets a new colour value.
+Example:
+```js
+const myInstance = new ColorPicker('selector');
 
-**Parameters**
-* *value*: `string`
-
-**Returns** - `void`.
+myInstance.value = 'red';
+```
 
 
 #### ColorPicker.get.value
-**Description**
+Returns the `instance.value` representing the CSS valid string format of the current colour.
 
-Returns the current colour value.
+Example:
+```js
+const myInstance = new ColorPicker('selector');
 
-**Returns** - `string`.
+if (myInstance.value === '#ff0000') {
+  console.log('this color is RED');
+}
+```
 
-
-#### ColorPicker.get.format
-**Description**
-
-Returns the colour format.
-
-**Returns** - `string`.
 
 
 #### ColorPicker.get.hasNonColor
-**Description**
 
-Check if the color presets include any non-color, most specifically `transparent`, `currentColor`, `inherit`, `initial`.
+Check if the colour presets include any non-color value, specifically `transparent`, `currentColor`, `inherit`, `initial` or `revert`. This is important and useful for cases where your target input must always use CSS valid string colour format values that need to be compatible with SCSS/LESS/postCSS mixins, compilers will simply not be able to do `darken(revert)`.
 
-**Returns** - `boolean`.
+When things get messy, you can always check your:
+```js
+const myInstance = new ColorPicker('selector');
+
+if (myInstance.value === '#ff0000') {
+  console.log('this color is RED');
+}
+```
 
 
 #### ColorPicker.get.isCE
-**Description**
+Check if the parent of the target is a `ColorPickerElement` instance. When initializing a new instance, **ColorPicker** needs to know where DATA API configuration comes from.
 
-Check if the parent of the target is a `ColorPickerElement` instance.
+```js
+const myInstance = new ColorPicker('selector');
 
-**Returns** - `boolean`.
+if (myInstance.isCE) {
+  console.log('this instance is a ColorPickerElement instance');
+}
+```
 
 
 #### ColorPicker.get.hex
-**Description**
+Returns hexadecimal value of the current colour.
 
-Returns hexadecimal value of the current color.
+```js
+const myInstance = new ColorPicker('selector');
 
-**Returns** - `string`.
+const { hex } = myInstance;
+```
 
 
 #### ColorPicker.get.hsv
-**Description**
-
 Returns the current colour in `{h,s,v,a}` object format.
 
-**Returns** - `object`.
+```js
+const myInstance = new ColorPicker('selector');
+
+const { hsv } = myInstance;
+```
 
 
 #### ColorPicker.get.hsl
-**Description**
-
 Returns the current colour in `{h,s,l,a}` object format.
 
-**Returns** - `object`.
+```js
+const myInstance = new ColorPicker('selector');
+
+const { hsl } = myInstance;
+```
 
 
 #### ColorPicker.get.rgb
-**Description**
-
 Returns the current colour in `{r,g,b,a}` object format.
 
-**Returns** - `object`.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+const { rgb } = myInstance;
+```
 
 
 #### ColorPicker.get.brightness
-**Description**
-
 Returns the current colour brightness in the [0-255] range.
 
-**Returns** - `number`.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+const { brightness } = myInstance;
+```
 
 
 #### ColorPicker.get.luminance
-**Description**
-
 Returns the current colour luminance in the [0-1] range.
 
-**Returns** - `number`.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+const { luminance } = myInstance;
+```
 
 
 #### ColorPicker.get.isDark
-**Description**
+Checks if the current colour requires a light text color by checking if the `brightness` level is less then 120 and transparency more than 33%.
 
-Checks if the current colour requires a light text color.
 
-**Returns** - `boolean`.
+```js
+const myInstance = new ColorPicker('selector');
+
+const { isDark } = myInstance;
+```
 
 
 #### ColorPicker.get.isValid
-**Description**
+Checks if the target input current value is a valid colour.
 
-Checks if the current input value is a valid colour.
+```js
+const myInstance = new ColorPicker('selector').isValid;
 
-**Returns** - `boolean`.
+// => boolean
+```
 
 
 ### Private Methods

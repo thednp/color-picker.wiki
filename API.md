@@ -1,14 +1,13 @@
 ## ColorPicker
 
-### Description
+Creates a new **ColorPicker** instance given the appropriate markup. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting mostly the most important properties and public methods.
 
-Creates a new **ColorPicker** instance. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting only the public methods.
-
-On initialization, the constructor will create the appropriate markup via the `document.createElement` for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets.
+On initialization, the constructor will create the appropriate [markup](#Markup) via the `document.createElement` for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets (if enabled).
 
 
 ### Parameters
-* *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string.
+* *target*: `HTMLInputElement` | `string` - an `<input>` element or selector string;
+* *config*: `Object` | `undefined` - the instance options are all optional.
 
 ### Returns
 * a new `ColorPicker` instance.
@@ -23,7 +22,7 @@ To use the DATA-API, you can provide the `data-function="color-picker"` attribut
 </div>
 ```
 
-Alternatively you can use the `ColorPickerElement` custom element, a case in which all DATA API options are to be set for the `<color-picker>` custom element:
+Alternatively you can use the `ColorPickerElement` custom element, a case in which all DATA API options are to be set for the `<color-picker>` custom element itself:
 ```html
 <label for="myPicker">Color Label</label>
 <color-picker data-format="rgb">
@@ -34,20 +33,19 @@ Alternatively you can use the `ColorPickerElement` custom element, a case in whi
 For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
 ```html
 <label for="picker2">Culoare Secundară</label>
-  <div class="color-picker">
-    <input type="text" data-function="color-picker" class="color-preview btn-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
-      data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","valueLabel":"Valoarea actuală", "toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
-      data-color-labels="alb, negru, gri, roșu, portocaliu, maro, auriu, măsliniu, galben, lămâi, verde, albastru verzui, aqua, albastru, violet, magenta, roz"
-      placeholder="Aplică culoare în format RGB">
+<div class="color-picker">
+  <input type="text" data-function="color-picker" class="color-preview btn-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
+   data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","valueLabel":"Valoarea actuală", "toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
+   data-color-labels="alb, negru, gri, roșu, portocaliu, maro, auriu, măsliniu, galben, lămâi, verde, albastru verzui, aqua, albastru, violet, magenta, roz"
+   placeholder="Aplică culoare în format RGB">
 </div>
 ```
 The `data-component-labels` attribute sets all the labels of the HTML markup elements and the `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the number, order and meaning.
 
-**Note**: the markup is important, you must keep class names 
+**Note**: the markup is important, you must keep all class names for layout consistency.
 
 ### JavaScript
-When using the `ColorPickerElement`, you don't need to provide an initialization script, otherwise you can use the following:
-
+When using the **ColorPicker**, an initialization script is required, you can use the following:
 
 ```js
 import ColorPicker from '@thednp/color-picker';
@@ -58,6 +56,23 @@ let myPicker = new ColorPicker('#myPicker');
 // initialize all targets with the DATA API
 const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
+```
+
+However, to create a new `ColorPickerElement` an initialization script should look like this:
+```js
+import ColorPickerElement from '@thednp/color-picker/src/color-picker-element';
+
+// initialize the CustomElement
+const myPicker = new ColorPickerElement();
+// set DATA API
+myPicker.setAttribute('data-format', 'hsl');
+myPicker.setAttribute('data-id', 'ADD_YOUR_UNIQUE_ID');
+myPicker.setAttribute('data-value', 'rgb(150 0 150 / 0.8)');
+myPicker.setAttribute('data-label', 'Color Picker Element Label');
+myPicker.setAttribute('data-color-keywords', 'false');
+
+// append element, connectedCallback() is triggered
+document.getElementById('SOME_CONTEXT_SELECTOR').append(myPicker);
 ```
 
 

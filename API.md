@@ -52,23 +52,6 @@ const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
 ```
 
-However, to create a new `ColorPickerElement` an initialization script should look like this:
-```js
-import ColorPickerElement from '@thednp/color-picker/src/color-picker-element';
-
-// initialize the CustomElement
-const myPicker = new ColorPickerElement();
-// set DATA API
-myPicker.setAttribute('data-format', 'hsl');
-myPicker.setAttribute('data-id', 'ADD_YOUR_UNIQUE_ID');
-myPicker.setAttribute('data-value', 'rgb(150 0 150 / 0.8)');
-myPicker.setAttribute('data-label', 'Color Picker Element Label');
-myPicker.setAttribute('data-color-keywords', 'false');
-
-// append element, connectedCallback() is triggered
-document.getElementById('SOME_CONTEXT_SELECTOR').append(myPicker);
-```
-
 
 ### Getters & Setters
 

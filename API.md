@@ -388,7 +388,7 @@ To use the `ColorPickerElement` custom element, all DATA API options are to be s
 <color-picker data-format="hsl" data-value="#069">
   <input id="myPicker" name="myPicker" class="color-preview btn-appearance">
 </color-picker>
-
+```
 
 ### Create a new instance
 On initialization, the `ColorPickerElement` class will generate the basic markup, but before the element is appended, we can provide instance configuration options via DATA API: 

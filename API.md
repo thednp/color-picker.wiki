@@ -1,8 +1,8 @@
 ## ColorPicker
 
-Creates a new **ColorPicker** instance given the appropriate markup. The constructor comes with many properties, event listeners and other tools, however on this page we're documenting mostly the most important properties and public methods.
+Creates a new **ColorPicker** instance given the appropriate [markup](#Markup). The constructor comes with many properties, event listeners and other tools, however on this page we're documenting mostly the most important properties and public methods.
 
-On initialization, the constructor will create the appropriate [markup](#Markup) via the `document.createElement` for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets (if enabled).
+On initialization, the constructor will create the additional elements for the two dropdown elements: one for the **ColorPicker** itself and one for the colour presets (if enabled).
 
 
 ### Parameters

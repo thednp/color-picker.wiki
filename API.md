@@ -96,6 +96,7 @@ myInstance.value = 'red';
 #### get value
 Returns the `instance.value` representing the CSS valid string format of the current colour.
 
+When things get messy, you can always check your:
 ```js
 const myInstance = new ColorPicker('selector');
 
@@ -110,12 +111,12 @@ if (myInstance.value === '#ff0000') {
 
 Check if the colour presets include any non-color value, specifically `transparent`, `currentColor`, `inherit`, `initial` or `revert`. This is important and useful for cases where your target input must always use CSS valid string colour format values that need to be compatible with SCSS/LESS/postCSS mixins, compilers will simply not be able to do `darken(revert)`.
 
-When things get messy, you can always check your:
 ```js
 const myInstance = new ColorPicker('selector');
 
-if (myInstance.value === '#ff0000') {
-  console.log('this color is RED');
+if (!myInstance.hasNonColor) {
+  // do something about it, perhaps set another color value
+  myInstance.value = '#000';
 }
 ```
 

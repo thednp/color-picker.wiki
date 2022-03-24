@@ -35,9 +35,8 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 ```
 * The `data-component-labels` attribute sets all the labels of the HTML markup elements.
 * The `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the amount (17), order and meaning.
-* For both aesthetics and functionality, you should also consider using `autocomplete="off"` and `spellcheck="false"`
-
-**Note**: the markup is important, you must keep all class names for layout consistency.
+* The `autocomplete="off"` and `spellcheck="false"` attributes could prove useful for both aesthetics and functionality. 
+* **Note**: the markup is important, you must keep `color-picker`, `btn-appearance` and `color-preview` class names for layout consistency.
 
 ### JavaScript
 When using the **ColorPicker**, an initialization script is required, you can use the following:

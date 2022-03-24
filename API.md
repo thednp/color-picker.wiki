@@ -19,7 +19,7 @@ To use the DATA-API, you can provide the `data-function="color-picker"` attribut
 ```html
 <label for="myPicker">Color Label</label>
 <div class="color-picker">
-  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069" data-function="color-picker" data-format="rgb">
+  <input id="myPicker" name="myPicker" class="color-preview btn-appearance" value="#069" data-function="color-picker" data-format="rgb">
 </div>
 ```
 
@@ -27,7 +27,7 @@ Alternatively you can use the `ColorPickerElement` custom element, a case in whi
 ```html
 <label for="myPicker">Color Label</label>
 <color-picker data-format="rgb">
-  <input id="myPicker" name="myPicker" class="color-preview button-appearance" value="#069">
+  <input id="myPicker" name="myPicker" class="color-preview btn-appearance" value="#069">
 </color-picker>
 ```
 
@@ -35,7 +35,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
 ```html
 <label for="picker2">Culoare Secundară</label>
   <div class="color-picker">
-    <input type="text" data-function="color-picker" class="color-preview button-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
+    <input type="text" data-function="color-picker" class="color-preview btn-appearance" name="picker2" id="picker2" value="rgb(0,160,10)" data-format="rgb" autocomplete="off" spellcheck="false"
       data-component-labels='{"pickerLabel": "Panel de culori", "appearanceLabel": "Aparența vizuală","valueLabel":"Valoarea actuală", "toggleLabel": "Selectează culoare", "menuLabel": "Culori prestabilite", "alphaLabel": "Alfa", "hexLabel": "Hexazecimal", "hueLabel": "Nuanță", "saturationLabel": "Saturație", "lightnessLabel": "Luminozitate", "redLabel": "Roșu", "greenLabel": "Verde", "blueLabel": "Albastru"}'
       data-color-labels="alb, negru, gri, roșu, portocaliu, maro, auriu, măsliniu, galben, lămâi, verde, albastru verzui, aqua, albastru, violet, magenta, roz"
       placeholder="Aplică culoare în format RGB">

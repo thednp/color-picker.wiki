@@ -31,7 +31,7 @@ Alternatively you can use the `ColorPickerElement` custom element, a case in whi
 </color-picker>
 ```
 
-For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
+For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
 ```html
 <label for="picker2">Culoare Secundară</label>
   <div class="color-picker">

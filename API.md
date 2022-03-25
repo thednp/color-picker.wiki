@@ -96,7 +96,7 @@ myInstance.value = 'red';
 #### get value
 Returns the `instance.value` representing the CSS valid string format of the current colour.
 
-When things get messy, you can always check your:
+When things get messy, you can always check your value:
 ```js
 const myInstance = new ColorPicker('selector');
 
@@ -134,7 +134,7 @@ if (myInstance.isCE) {
 
 
 #### get hex
-Returns hexadecimal value of the current colour.
+Returns the hexadecimal value of the current colour.
 
 ```js
 const myInstance = new ColorPicker('selector');

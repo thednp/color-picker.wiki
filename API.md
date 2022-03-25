@@ -289,7 +289,7 @@ Removes **ColorPicker** from target `<input>`.
 
 ## Color
 
-The **Color** class returns a new `Color` instance. The class is a fork of the excellent [TinyColor](https://github.com/bgrins/TinyColor) but optimized for **ColorPicker** and features an improved permissive regular expressions, new features as well as a small new utility to convert web safe colors to RGB.
+The **Color** class returns a new `Color` instance. The class is an ES6+ flavored fork of the excellent [TinyColor](https://github.com/bgrins/TinyColor) but optimized for **ColorPicker** and features an improved permissive regular expressions, new features as well as a small new utility to convert web safe colors to RGB.
 
 **Quick Usage**
 ```js

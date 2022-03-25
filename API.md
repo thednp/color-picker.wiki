@@ -139,7 +139,10 @@ Returns hexadecimal value of the current colour.
 ```js
 const myInstance = new ColorPicker('selector');
 
+// make use of object deconstruction
 const { hex } = myInstance;
+
+console.log(`Hexadecimal ${hex}`);
 ```
 
 
@@ -149,7 +152,10 @@ Returns the current colour in `{h,s,v,a}` object format.
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { hsv } = myInstance;
+// make use of object deconstruction
+const { h, s, v } = myInstance.hsv;
+
+console.log(`hsv(${h}, ${s}, ${v})`);
 ```
 
 
@@ -159,7 +165,10 @@ Returns the current colour in `{h,s,l,a}` object format.
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { hsl } = myInstance;
+// make use of object deconstruction
+const { h, s, l } = myInstance.hsl;
+
+console.log(`hsl(${h}, ${s}, ${l})`);
 ```
 
 
@@ -170,18 +179,22 @@ Returns the current colour in `{r,g,b,a}` object format.
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { rgb } = myInstance;
+// make use of object deconstruction
+const { r, g, b } = myInstance.rgb;
+
+console.log(`rgb(${r}, ${g}, ${b})`);
 ```
 
 
 #### get brightness
 Returns the current colour brightness in the [0-255] range.
 
-
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { brightness } = myInstance;
+if (myInstance.brightness > 120) {
+  console.log('your colour is above average brightness')
+}
 ```
 
 
@@ -192,7 +205,9 @@ Returns the current colour luminance in the [0-1] range.
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { luminance } = myInstance;
+if (myInstance.luminance > 0.3) {
+  console.log('your colour is mostly distinguishable from black')
+}
 ```
 
 
@@ -203,7 +218,9 @@ Checks if the current colour requires a light text color by checking if the `bri
 ```js
 const myInstance = new ColorPicker('selector');
 
-const { isDark } = myInstance;
+if (myInstance.isDark) {
+  // do some text color toggle
+}
 ```
 
 
@@ -272,34 +289,41 @@ Removes **ColorPicker** from target `<input>`.
 
 ## Color
 
-The **Color** class returns a new `Color` instance and is a fork of the excellent [TinyColor](https://github.com/bgrins/TinyColor) optimized for **ColorPicker**. It inherits the powerful TinyColor permissive regular expressions as well as a small new utility to convert web safe colors to hexadecimal format.
+The **Color** class returns a new `Color` instance. The class is a fork of the excellent [TinyColor](https://github.com/bgrins/TinyColor) but optimized for **ColorPicker** and features an improved permissive regular expressions, new features as well as a small new utility to convert web safe colors to RGB.
 
-**Usage**
+**Quick Usage**
 ```js
 import Color from "@thednp/color-picker/src/js/color";
 
+// provide a web colour, the constructor will determine
+// !IMPORTANT - this requires a web browser environment
 const myHEXColor = new Color('red', 'hex');
+// => { r: 250, g: 0, b: 0, a: 1, ok: true, originalInput: 'red', ...}
+
+// provide a CSS4 valid string
+const myRGBColor = new Color('hwb(15deg 0% 0% / 90%)', 'rgb');
+// => { r: 255, g: 63.75, b: 0, a: 0.9, originalInput: 'hwb(15deg 0% 0% / 90%)', …}
+
+// provide a CSS like string of specific format
 const myRGBColor = new Color('hsv 120 80 50', 'rgb');
-const myHSLColor = new Color('069', 'hsl');
+// => { r: 25.5, g: 127.5, b: 25.5, a: 1, ok: true, originalInput: 'hsv 120 80 50', ...}
+
+// provide a number
+const myHSLColor = new Color('075', 'hsl');
+// => {r: 0, g: 119, b: 85, a: 1, originalInput: '075', ...}
 ```
 
-### Color.constructor()
-**Description**
 
-Creates a new `Color` instance and returns it. 
+### Parameters
+* *input*: `object` | `string` - a colour in either CSS valid format or RGB, HSL, HWB or HEX object,
+* *format*: `undefined` | `hex` | `rgb` | `rgb` | `hsl` | `hwb`.
 
-**Parameters**
-* *input*: `HTMLInputElement` | `HTMLElement`,
-* *format*: string | `hex` | `rgb` | `rgba` | `hsl` | `hsla`
 
-**Returns** - a new `Color` instance.
+### Color Getters & Setters
 
-### Color.get.isValid
-**Description**
-
+#### get isValid
 Checks if the current input value is a valid colour.
 
-**Returns** - `boolean`
 
 ### Color.get.isDark
 **Description**

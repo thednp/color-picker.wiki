@@ -10,7 +10,7 @@ On initialization, the constructor will create the additional elements for the t
 * *config*: `Object` | `undefined` - the instance options are all optional.
 
 
-### Options:
+### Options
 * *componentLabels*: allows you to customize or translate all internal component labels for multi-language applications,
 * *colorLabels*: allows you to customize or translate colour appearance labels,
 * *format*: sets the instance colour format, the default value is 'rgb',
@@ -59,7 +59,6 @@ The perfect time to talk about the static methods, they're all related to initia
 #### init
 The initialization callback that makes use of the internally defined `[data-function="color-picker"]` selector and enable initialization for multiple `<input>` targets at once.
 
-Example:
 ```js
 const { init, selector } = ColorPicker;
 [...document.querySelectorAll(selector)].forEach(init);
@@ -104,7 +103,6 @@ if (myInstance.value === '#ff0000') {
   console.log('this color is RED');
 }
 ```
-
 
 
 #### get hasNonColor
@@ -212,7 +210,7 @@ if (myInstance.luminance > 0.3) {
 
 
 #### get isDark
-Checks if the current colour requires a light text color by checking if the `brightness` level is less then 120 and transparency more than 33%.
+Checks if the current colour requires a light text color by measuring the `brightness` level to be less then 120 and `alpha` (transparency) more than 33%.
 
 
 ```js

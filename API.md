@@ -395,6 +395,7 @@ const rgb = new Color('red').toRgb();
 // => { r: 255, g: 0, b: 0, a: 1 }
 ```
 
+
 #### toRgbString
 Returns the RGBA component values concatenated into a CSS valid string in RGB/RGBA format.
 
@@ -403,6 +404,18 @@ const rgbString = new Color('red').toRgbString();
 
 // => rgb(255, 0, 0)
 ```
+
+
+
+#### toRgbCSS4String
+Returns the RGBA component values concatenated into a CSS4 Module valid string in specific format.
+
+```js
+const rgbString = new Color('rgba(255, 0, 0, 0.5)').toRgbCSS4String();
+
+// => rgb(255 0 0 / 50%)
+```
+
 
 #### toHex
 Returns the hexadecimal value of the current colour.
@@ -422,6 +435,27 @@ const hexString = new Color('red').toHexString();
 
 // => #ff0000
 ```
+
+
+#### toHwb
+Returns the HWB value of the current colour.
+
+```js
+const hex = new Color('red').toHwb();
+
+// => {h:0, w: 0, b: 0, a: 1}
+```
+
+
+#### toHwbString
+Returns the HWB value of the current colour as a CSS valid string. The HWB format is part of the CSS4 Module and only supports CSS4 string in all current modern browsers.
+
+```js
+const hexString = new Color('rgba(255, 0, 0, 0.5)').toHwbtring();
+
+// => hwb(0% 0% 0% / 50%)
+```
+
 
 
 #### toHsv
@@ -444,6 +478,7 @@ const hsl = new Color('red').toHsl();
 // => {h: 0, s: 1, l: 0.5, a: 1}
 ```
 
+
 #### toHslString
 Returns the HSLA values concatenated into a CSS valid string value in HSL/HSLA format.
 
@@ -451,6 +486,15 @@ Returns the HSLA values concatenated into a CSS valid string value in HSL/HSLA f
 const hslString = new Color('red').toHslString();
 
 // => hsl(0, 100%, 50%)
+```
+
+#### toHslCSS4String
+Returns the HSLA values concatenated into a CSS4 Module valid string value in specific format.
+
+```js
+const hslString = new Color('rgb(100%, 0%, 0%, 50%)').toHslCSS4String();
+
+// => hsl(0 100% 50% / 50%)
 ```
 
 #### setAlpha

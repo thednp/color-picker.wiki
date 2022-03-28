@@ -30,4 +30,4 @@ How about the `ColorPickerElement` custom element?
 ```
 
 ## Initialize
-Depending on your need, you need to initialize **ColorPicker**, head over to the [Usage Guides](/Usage);
+Depending on your need, you need to initialize **ColorPicker**, head over to the [Usage Guides](/color-picker/wiki/Usage);

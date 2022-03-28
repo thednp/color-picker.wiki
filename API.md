@@ -353,7 +353,7 @@ const isValidColor = new Color('red').isValid;
 // => true
 ```
 
-### get isDark
+#### get isDark
 Checks if the current input value is a dark colour, useful when you want to determine the right text colour over the background colour.
 
 ```js
@@ -366,7 +366,7 @@ const isDarkColor = new Color('yellow').isDark;
 // => false
 ```
 
-### get luminance
+#### get luminance
 Returns the [perceived luminance](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef) of a color, in the 0-1 range.
 
 ```js
@@ -375,7 +375,7 @@ const luminance = new Color('red').luminance;
 // => 0.2126
 ```
 
-### Color.get.brightness
+#### get brightness
 Returns the perceived brightness of a color, in the 0-255 range.
 
 ```js
@@ -384,96 +384,132 @@ const brightness = new Color('red').brightness;
 // => 76.245
 ```
 
-### Color.toRgb
+### Private Methods
+
+#### toRgb
 Returns the RGBA colour as a `{r, g, b, a}` object, representing the red, green, blue and alpha components.
 
-**Returns** - `object`
+```js
+const rgb = new Color('red').toRgb();
 
-### Color.toRgbString
-**Description**
+// => { r: 255, g: 0, b: 0, a: 1 }
+```
 
+#### toRgbString
 Returns the RGBA component values concatenated into a CSS valid string in RGB/RGBA format.
 
-**Returns** - `string`
+```js
+const rgbString = new Color('red').toRgbString();
 
-### Color.toHex
-**Description**
+// => rgb(255, 0, 0)
+```
 
+#### toHex
 Returns the hexadecimal value of the current colour.
 
-**Returns** - `string`
+```js
+const hex = new Color('red').toHex();
 
-### Color.toHexString
-**Description**
+// => ff0000
+```
 
+
+#### toHexString
 Returns the hexadecimal value of the current colour as a CSS valid string.
 
-**Returns** - `string`
+```js
+const hexString = new Color('red').toHexString();
 
-### Color.toHsv
-**Description**
+// => #ff0000
+```
 
-Returns the HSVA color as a `{h, s, v, a}` object, or hue, saturation, brightness value and alpha channel. As browsers don't currently support the HSV colour format, this method is internally used for rendering the `<canvas>` elements of the **ColorPicker**.
 
-**Returns** - `object`
+#### toHsv
+Returns the HSVA colour as a `{h, s, v, a}` object, or hue, saturation, brightness value and alpha channel. This method is internally used for the rendering the **ColorPicker** controls.
 
-### Color.toHsl
-**Description**
+```js
+const hsv = new Color('red').toHsv();
 
+// => {h: 0, s: 1, v: 1, a: 1}
+```
+The **Color** class doesn't provide a `toHsvString` method as current browsers don't provide support for the HSV format.
+
+
+#### toHsl
 Returns the HSLA color as a `{h, s, l, a}` object, representing the hue, saturation, lightness and alpha components.
 
-**Returns** - `object`
+```js
+const hsl = new Color('red').toHsl();
 
-### Color.toHslString
-**Description**
+// => {h: 0, s: 1, l: 0.5, a: 1}
+```
 
+#### toHslString
 Returns the HSLA values concatenated into a CSS valid string value in HSL/HSLA format.
 
-**Returns** - `string`
+```js
+const hslString = new Color('red').toHslString();
 
-### Color.setAlpha
-**Description**
+// => hsl(0, 100%, 50%)
+```
 
+#### setAlpha
 Sets the alpha value of the current colour.
 
 **Parameters**
 * *alpha*: `number` a new alpha value in the [0-1] range.
 
-**Returns** - the current `Color` instance
+```js
+const rgbAColor = new Color('red').setAlpha(0.5).toRgbString();
 
-### Color.saturate
-**Description**
+// => rgba(255, 0, 0, 0.5)
+```
 
+#### saturate
 Saturate the colour with a given amount.
 
 **Parameters**
 * *amount*: `number` a new alpha value in the [0-100] range.
 
-**Returns** - a new `Color` instance
+```js
+const saturatedColor = new Color('#e61919').saturate(20).toString();
 
-### Color.desaturate
-**Description**
+// => #ff0000
+```
 
+#### desaturate
 Desaturate the colour with a given amount.
 
 **Parameters**
 * *amount*: `number` a new alpha value in the [0-100] range.
 
-**Returns** - a new `Color` instance
+```js
+const desaturatedColor = new Color('#ff0000').desaturate(20).toString();
 
-### Color.greyscale
-**Description**
+// => #e61919
+```
 
+#### greyscale
 Desaturate the colour with the maximum amount.
 
-**Returns** - a new `Color` instance
+```js
+const greyscaledColor = new Color('#ff0000').greyscale().toString();
 
-### Color.toString()
-**Description**
+// => #808080
+```
 
+#### toString
 Returns the color value in CSS valid string in the format configured on initialization.
 
-**Returns** - `string`
+**Parameters**
+* *allowShorthand*: `number` - when true, if the `format` setting is `hex` and the output matches a certain set of conditions, hexadecimal formats can be shortened.
+
+
+```js
+const greyscaledColor = new Color('#006699', 'hex').toString(true);
+
+// => #069
+```
 
 
 ## ColorPickerElement

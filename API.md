@@ -441,7 +441,7 @@ const hexString = new Color('red').toHexString();
 Returns the HWB value of the current colour.
 
 ```js
-const hex = new Color('red').toHwb();
+const hwb = new Color('red').toHwb();
 
 // => {h:0, w: 0, b: 0, a: 1}
 ```
@@ -451,7 +451,7 @@ const hex = new Color('red').toHwb();
 Returns the HWB value of the current colour as a CSS valid string. The HWB format is part of the CSS4 Module and only supports CSS4 string in all current modern browsers.
 
 ```js
-const hexString = new Color('rgba(255, 0, 0, 0.5)').toHwbtring();
+const hwbString = new Color('rgba(255, 0, 0, 0.5)').toHwbtring();
 
 // => hwb(0% 0% 0% / 50%)
 ```
@@ -513,10 +513,10 @@ const rgbAColor = new Color('red').setAlpha(0.5).toRgbString();
 Saturate the colour with a given amount.
 
 **Parameters**
-* *amount*: `number` a new alpha value in the [0-100] range.
+* *amount*: `number` a saturation value in the [0-100] range.
 
 ```js
-const saturatedColor = new Color('#e61919').saturate(20).toString();
+const saturatedColor = new Color('#e61919').saturate(10).toString();
 
 // => #ff0000
 ```
@@ -525,10 +525,10 @@ const saturatedColor = new Color('#e61919').saturate(20).toString();
 Desaturate the colour with a given amount.
 
 **Parameters**
-* *amount*: `number` a new alpha value in the [0-100] range.
+* *amount*: `number` a saturation value in the [0-100] range.
 
 ```js
-const desaturatedColor = new Color('#ff0000').desaturate(20).toString();
+const desaturatedColor = new Color('#ff0000', 'hex').desaturate(10).toString();
 
 // => #e61919
 ```
@@ -536,24 +536,52 @@ const desaturatedColor = new Color('#ff0000').desaturate(20).toString();
 #### greyscale
 Desaturate the colour with the maximum amount.
 
+
 ```js
-const greyscaledColor = new Color('#ff0000').greyscale().toString();
+const greyscaledColor = new Color('#ff0000', 'hex').greyscale().toString();
 
 // => #808080
+```
+
+
+#### lighten
+Increase the colour lightness by a given amount.
+
+**Parameters**
+* *amount*: `number` a lightness value in the [0-100] range.
+
+```js
+const lighterColor = new Color('#ff0000', 'hex').lighten(10).toString();
+
+// => #ff3333
+```
+
+
+#### darken
+Decrease the colour lightness by a given amount.
+**Parameters**
+* *amount*: `number` a lightness value in the [0-100] range.
+
+```js
+const darkerColor = new Color('#ff0000', 'hex').darken(10).toString();
+
+// => #cc0000
 ```
 
 #### toString
 Returns the color value in CSS valid string in the format configured on initialization.
 
 **Parameters**
-* *allowShorthand*: `number` - when true, if the `format` setting is `hex` and the output matches a certain set of conditions, hexadecimal formats can be shortened.
+* *allowShorthand*: `boolean` | `undefined` - when true, if the `format` setting is `hex` and the output matches a certain set of conditions, the shorthand hexadecimal value is the return of this method.
 
 
 ```js
-const greyscaledColor = new Color('#006699', 'hex').toString(true);
+const hexColor = new Color('#006699', 'hex').toString(true);
 
 // => #069
 ```
+
+
 
 
 ## ColorPickerElement

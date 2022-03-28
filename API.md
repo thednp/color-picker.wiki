@@ -23,6 +23,7 @@ On initialization, the constructor will create the additional elements for the t
 **ColorPicker** comes with a wide range of DATA API attributes, to configure everything to your need.
 
 For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component labels](https://github.com/thednp/color-picker/blob/main/src/js/util/colorPickerLabels.js) and [color names](https://github.com/thednp/color-picker/blob/main/src/js/util/colorNames.js) via DATA API and JSON strings, for instance this is how to add configure another language with ColorPicker:
+
 ```html
 <label for="picker">Some label relevant to your context</label>
 <div class="color-picker">
@@ -33,6 +34,7 @@ For WAI-ARIA compliance, the **ColorPicker** allows you to set all [component la
    data-color-labels="white, black, ....">
 </div>
 ```
+
 * The `data-function="color-picker"` attribute is the default selector used by the [init](#init) callback;
 * The `data-component-labels` attribute sets all the labels of the HTML markup elements.
 * The `data-color-labels` sets the colour appearance labels, very useful for accessibility purposes. The value you set for the `data-color-labels` must match the amount (17), order and meaning.
@@ -233,6 +235,7 @@ const myInstance = new ColorPicker('selector').isValid;
 
 
 ### Private Methods
+The **ColorPicker** component comes with many properties and methods, most of them are internally used, but we'll focus mostly on the following:
 
 #### showPicker
 Shows the `ColorPicker` dropdown.
@@ -245,12 +248,22 @@ myInstance.showPicker();
 
 
 #### togglePicker
-Toggles the visibility of the `ColorPicker` presets menu. If the dropdown is visible, it will be hidden or shown otherwise.
+Toggles the visibility of the `ColorPicker` dropdown. If the dropdown is visible, it will be hidden or shown otherwise.
 
 ```js
 const myInstance = new ColorPicker('selector');
 
 myInstance.togglePicker();
+```
+
+
+#### toggleMenu
+Toggles the visibility of the `ColorPicker` presets menu. If the dropdown is visible, it will be hidden or shown otherwise.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+myInstance.toggleMenu();
 ```
 
 
@@ -264,6 +277,20 @@ Hides any visible `ColorPicker` dropdown, either the colour picker itself or the
 const myInstance = new ColorPicker('selector');
 
 myInstance.hide();
+```
+
+
+#### update
+Any time you've changed anything within the **ColorPicker** you can also update the instance.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+// let's say we change the colour
+myInstance.color = new ColorPicker.Color({r: 150, g: 0, b: 150});
+
+// call the update
+myInstance.update();
 ```
 
 
@@ -294,7 +321,7 @@ const myHEXColor = new Color('red', 'hex');
 
 // provide a CSS4 valid string
 const myRGBColor = new Color('hwb(15deg 0% 0% / 90%)', 'rgb');
-// => { r: 255, g: 63.75, b: 0, a: 0.9, originalInput: 'hwb(15deg 0% 0% / 90%)', …}
+// => { r: 255, g: 63.75, b: 0, a: 0.9, originalInput: 'hwb(15deg 0% 0% / 90%)', …}
 
 // provide a CSS like string of specific format
 const myRGBColor = new Color('hsv 120 80 50', 'rgb');
@@ -316,31 +343,48 @@ const myHSLColor = new Color('075', 'hsl');
 #### get isValid
 Checks if the current input value is a valid colour.
 
+```js
+const isValidColor = new Color('wombat').isValid;
 
-### Color.get.isDark
-**Description**
+// => false
 
+const isValidColor = new Color('red').isValid;
+
+// => true
+```
+
+### get isDark
 Checks if the current input value is a dark colour, useful when you want to determine the right text colour over the background colour.
 
-**Returns** - `boolean`
+```js
+const isDarkColor = new Color('red').isDark;
 
-### Color.get.luminance
-**Description**
+// => true
 
+const isDarkColor = new Color('yellow').isDark;
+
+// => false
+```
+
+### get luminance
 Returns the [perceived luminance](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef) of a color, in the 0-1 range.
 
-**Returns** - `number`
+```js
+const luminance = new Color('red').luminance;
+
+// => 0.2126
+```
 
 ### Color.get.brightness
-**Description**
-
 Returns the perceived brightness of a color, in the 0-255 range.
 
-**Returns** - `number`
+```js
+const brightness = new Color('red').brightness;
+
+// => 76.245
+```
 
 ### Color.toRgb
-**Description**
-
 Returns the RGBA colour as a `{r, g, b, a}` object, representing the red, green, blue and alpha components.
 
 **Returns** - `object`
@@ -445,7 +489,8 @@ To use the `ColorPickerElement` custom element, all DATA API options are to be s
 ```
 
 ### Create a new instance
-On initialization, the `ColorPickerElement` class will generate the basic markup, but before the element is appended, we can provide instance configuration options via DATA API: 
+On initialization, the `ColorPickerElement` class will generate the basic markup, but before the element is appended, we can provide instance configuration options via DATA API:
+
 ```js
 import ColorPickerElement from '@thednp/color-picker/src/color-picker-element';
 

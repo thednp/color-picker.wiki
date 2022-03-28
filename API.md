@@ -234,55 +234,49 @@ const myInstance = new ColorPicker('selector').isValid;
 
 ### Private Methods
 
-#### ColorPicker.showPicker
-**Description**
-
+#### showPicker
 Shows the `ColorPicker` dropdown.
 
-**Returns** - `void`.
+```js
+const myInstance = new ColorPicker('selector');
+
+myInstance.showPicker();
+```
 
 
-#### ColorPicker.togglePicker
-**Description**
+#### togglePicker
+Toggles the visibility of the `ColorPicker` presets menu. If the dropdown is visible, it will be hidden or shown otherwise.
 
-Toggles the visibility of the `ColorPicker` presets menu.
+```js
+const myInstance = new ColorPicker('selector');
 
-**Returns** - `void`.
-
-
-#### ColorPicker.show
-**Description**
-
-Shows the `ColorPicker` dropdown.
-
-**Returns** - `boolean`.
+myInstance.togglePicker();
+```
 
 
-#### ColorPicker.hide
-**Description**
-
-Hides any `ColorPicker` dropdown.
-
-**Returns** - `boolean`.
-
-
-#### ColorPicker.hide
-**Description**
-
+#### hide
 Hides any visible `ColorPicker` dropdown, either the colour picker itself or the presets menu.
 
 **Parameters**
-* *focusPrevented*: `boolean` | `undefined` - when false or unset, the target input will be focused.
+* *focusPrevented*: `boolean` | `undefined` - when `false` or `undefined`, the target input will be focused.
 
-**Returns** - `boolean`.
+```js
+const myInstance = new ColorPicker('selector');
+
+myInstance.hide();
+```
 
 
-#### ColorPicker.dispose
-**Description**
+#### dispose
 
-Removes **ColorPicker** from target `<input>`.
+Removes **ColorPicker** from target `<input>`. When called, it will remove all additional element generated on initialization such as the dropdown elements, but will also reset the `<input>` styling.
 
-**Returns** - `void`.
+
+```js
+const myInstance = new ColorPicker('selector');
+
+myInstance.dispose();
+```
 
 
 ## Color

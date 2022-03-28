@@ -18,7 +18,7 @@ Add the one of the scripts to your site/app `<head>` or end of `<body>`:
 <script src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker.min.js"></script>
 ```
 
-You may also want to use the ESM module?
+You may want to use the ESM module?
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker-esm.min.js"></script>
 ```
@@ -28,3 +28,6 @@ How about the `ColorPickerElement` custom element?
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/js/color-picker-element-esm.min.js"></script>
 ```
+
+## Initialize
+Depending on your need, you need to initialize **ColorPicker**, head over to the [Usage Guides](/Usage);

@@ -466,7 +466,8 @@ const hsv = new Color('red').toHsv();
 
 // => {h: 0, s: 1, v: 1, a: 1}
 ```
-The **Color** class doesn't provide a `toHsvString` method as current browsers don't provide support for the HSV format.
+The **Color** class doesn't provide a `toHsvString` method as current browsers don't suppor the HSV colour format.
+
 
 
 #### toHsl
@@ -479,6 +480,7 @@ const hsl = new Color('red').toHsl();
 ```
 
 
+
 #### toHslString
 Returns the HSLA values concatenated into a CSS valid string value in HSL/HSLA format.
 
@@ -488,6 +490,8 @@ const hslString = new Color('red').toHslString();
 // => hsl(0, 100%, 50%)
 ```
 
+
+
 #### toHslCSS4String
 Returns the HSLA values concatenated into a CSS4 Module valid string value in specific format.
 
@@ -496,6 +500,8 @@ const hslString = new Color('rgb(100%, 0%, 0%, 50%)').toHslCSS4String();
 
 // => hsl(0 100% 50% / 50%)
 ```
+
+
 
 #### setAlpha
 Sets the alpha value of the current colour.
@@ -559,6 +565,7 @@ const lighterColor = new Color('#ff0000', 'hex').lighten(10).toString();
 
 #### darken
 Decrease the colour lightness by a given amount.
+
 **Parameters**
 * *amount*: `number` a lightness value in the [0-100] range.
 

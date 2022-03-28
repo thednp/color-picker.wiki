@@ -510,3 +510,11 @@ const my24x12Palette = new ColorPalette(24, 12);
 
 // => { hue: 0, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
 ```
+
+Initialize a `ColorPicker` instance with your custom colour palette:
+
+```js
+const my24x12Palette = new ColorPalette(24, 12);
+
+const myCPInstance = new ColorPicker('targetSelector', {colorPresets: my24x12Palette});
+```

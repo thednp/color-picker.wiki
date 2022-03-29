@@ -72,7 +72,7 @@ Returns the `ColorPicker` instance for a given target.
 ```js
 const mySpecificInstance = ColorPicker.getInstance(mySpecificTarget);
 
-// do some dew with private methods
+// do some dew with public methods
 mySpecificInstance.showPicker();
 
 // or check some specific property
@@ -234,7 +234,7 @@ const myInstance = new ColorPicker('selector').isValid;
 ```
 
 
-### Private Methods
+### Public Methods
 The **ColorPicker** component comes with many properties and methods, most of them are internally used, but we'll focus mostly on the following:
 
 #### showPicker
@@ -384,7 +384,7 @@ const brightness = new Color('red').brightness;
 // => 76.245
 ```
 
-### Private Methods
+### Public Methods
 
 #### toRgb
 Returns the RGBA colour as a `{r, g, b, a}` object, representing the red, green, blue and alpha components.

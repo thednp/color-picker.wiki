@@ -451,7 +451,7 @@ const hwb = new Color('red').toHwb();
 Returns the HWB value of the current colour as a CSS valid string. The HWB format is part of the CSS4 Module and only supports CSS4 string in all current modern browsers.
 
 ```js
-const hwbString = new Color('rgba(255, 0, 0, 0.5)').toHwbtring();
+const hwbString = new Color('rgba(255, 0, 0, 0.5)').toHwbString();
 
 // => hwb(0% 0% 0% / 50%)
 ```

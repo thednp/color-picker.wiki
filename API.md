@@ -234,6 +234,20 @@ const myInstance = new ColorPicker('selector').isValid;
 ```
 
 
+#### get appearance
+Returns the colour appearance, usually the closest colour name for the current value.
+
+```html
+<input id="myInput" value="rgb(255,0,0)">
+```
+
+```js
+const myColorAppearance = new ColorPicker('#myInput').appearance;
+
+// => red
+```
+
+
 ### Public Methods
 The **ColorPicker** component comes with many properties and methods, most of them are internally used, but we'll focus mostly on the following:
 
@@ -455,6 +469,7 @@ const hwbString = new Color('rgba(255, 0, 0, 0.5)').toHwbString();
 
 // => hwb(0% 0% 0% / 50%)
 ```
+**Note**: the HWB format is relatively new, it may still have issues with the rendering on some browsers.
 
 
 

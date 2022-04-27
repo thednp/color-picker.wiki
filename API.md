@@ -15,7 +15,7 @@ On initialization, the constructor will create the additional elements for the t
 * *colorLabels*: allows you to customize or translate colour appearance labels,
 * *format*: sets the instance colour format, the default value is 'rgb',
 * *colorPresets*: allows you to set a number of colours, separated by comma or a [ColorPalette](#ColorPalette) to be used as presets, the default value is *false*,
-* *colorKeywords*: allows you to set a number of explicit defaults (EG: `transparent`, `initial`, etc) and servers a [very specific function](#get-hasNonColor), the default value is *false*.
+* *colorKeywords*: allows you to set a number of explicit defaults (EG: `transparent`, `initial`, etc) and serves a [very specific function](#get-hasNonColor), the default value is *false*.
 
 
 ### Markup
@@ -614,7 +614,6 @@ To use the `ColorPickerElement` custom element, all DATA API options are to be s
 ```html
 <label for="myPicker">Color Label</label>
 <color-picker data-format="hsl" data-value="#069">
-  <input id="myPicker" name="myPicker" class="color-preview btn-appearance">
 </color-picker>
 ```
 
@@ -628,18 +627,20 @@ import ColorPickerElement from '@thednp/color-picker/src/color-picker-element';
 const myPicker = new ColorPickerElement();
 
 // set DATA API
-myPicker.setAttribute('data-format', 'hsl');
 myPicker.setAttribute('data-id', 'ADD_YOUR_UNIQUE_ID');
 myPicker.setAttribute('data-value', 'rgb(150 0 150 / 0.8)');
-myPicker.setAttribute('data-label', 'Some Label');
+myPicker.setAttribute('data-format', 'hsl');
+myPicker.setAttribute('data-placeholder', 'Set a placeholder for the generated INPUT');
+myPicker.setAttribute('data-component-labels', 'SET_THE_COMPONENT_LABELS_TRANSLATED_IN_YOUR_LANGUAGE_HERE');
+myPicker.setAttribute('data-color-labels', 'SET_THE_COLOR_NAMES_TRANSLATED_IN_YOUR_LANGUAGE_HERE');
 myPicker.setAttribute('data-color-keywords', 'false'); // see configuration options above
 myPicker.setAttribute('data-color-presets', 'false'); // see configuration options above
-myPicker.setAttribute('data-color-names', 'SET_THE_COLOR_NAMES_TRANSLATED_IN_YOUR_LANGUAGE_HERE');
 
 // append the element
 // connectedCallback() is now triggered
 document.getElementById('SOME_CONTEXT').append(myPicker);
 ```
+The newly added `<color-picker>` instance should be added along side a `<label>` element which uses a `for="ADD_YOUR_UNIQUE_ID"` attribute to connect with the `<input>` element generated inside the LightDOM.
 
 
 ## ColorPalette

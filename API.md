@@ -661,7 +661,7 @@ White the last two parameters have no maximum limit, for performance and layout 
  hue: Number,
  hueSteps: Number,
  lightSteps: Number,
- colors: String[]
+ colors: Color[]
 }
 ```
 
@@ -670,7 +670,7 @@ You can either provide all parameters:
 ```js
 const my24x12Palette = new ColorPalette(270, 24, 12);
 
-// => { hue: 270, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
+// => { hue: 270, hueSteps: 24, lightSteps: 12, colors: [Color, Color, ...286 more Color instances] }
 ```
 
 Or only provide the amount of `hueSteps` and `lightSteps`:
@@ -678,7 +678,7 @@ Or only provide the amount of `hueSteps` and `lightSteps`:
 ```js
 const my24x12Palette = new ColorPalette(24, 12);
 
-// => { hue: 0, hueSteps: 24, lightSteps: 12, colors: ['#460000', '#740000', ...286 more colors] }
+// => { hue: 0, hueSteps: 24, lightSteps: 12, colors: [Color, Color, ...286 more Color instances] }
 ```
 
 Initialize a `ColorPicker` instance with your custom colour palette:
